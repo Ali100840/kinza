@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenza Cola</title>
+
+<style>
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+body{
+    background:#0F2854;
+    font-family:'Franklin Gothic Medium','Arial Narrow',Arial,sans-serif;
+    color:aliceblue;
+    transition:.4s;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 6%;
+    z-index:100;
+}
+
+nav ul{
+    margin-top: 2%;
+    list-style:none;
+    display:flex;
+    justify-content:flex-end;
+    gap:25px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:.3s;
+}
+
+nav ul li:hover{
+    color:#b0b0b0;
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:120px 8% 40px;
+    gap:40px;
+}
+
+.hero-text{
+    max-width:500px;
+}
+
+.hero-text h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.hero-text p{
+    font-size:20px;
+    line-height:1.6;
+}
+
+/* IMAGE */
+.hero-image img{
+    width:100%;
+    max-width:900px;
+    display:block;
+    transition:.3s;
+}
+
+/* ================= CANS ================= */
+.cans{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding-bottom:40px;
+}
+
+.cans img{
+    width:120px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cans img:hover{
+    transform:translateY(-10px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablets */
+@media (max-width:992px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:110px 6% 30px;
+        gap:25px;
+    }
+
+    nav ul{
+        justify-content:center;
+    }
+
+    .hero-image img{
+        max-width:90%;
+    }
+}
+
+/* Mobile */
+@media (max-width:768px){
+    .hero{
+        padding:90px 5% 25px;
+        gap:15px;
+    }
+
+    .hero-image img{
+        max-width:100%;
+        margin-top:5px;
+    }
+
+    .hero-text h1{
+        font-size:34px;
+    }
+
+    .hero-text p{
+        font-size:16px;
+    }
+
+    .cans img{
+        width:90px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width:480px){
+    nav ul{
+        gap:15px;
+        font-size:14px;
+    }
+
+    .hero{
+        padding-top:80px;
+    }
+
+    .hero-text h1{
+        font-size:26px;
+    }
+
+    .cans img{
+        width:80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li>Home</li>
+        <li>About</li>
+        <li>Products</li>
+        <li>Contact</li>
+    </ul>
+    
+
+</nav>
+<img src="OIP.jpg" alt="" style="width: 7%; position: fixed; margin-left: 5%;margin-top: 2%;">
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Kinza Cola</h1>
+        <p>
+            Open the can<br>
+            Feel the fizz<br>
+            Enjoy the refreshment
+        </p> <button style="background-color: aliceblue; border-radius: 40px; border:none; margin-top: 20px;"><h3 id="jm" style="padding: 10px; color:#0F2854 ; " >Follow Products</h3></button>
+    </div>
+
+    <div class="hero-image">
+        <img id="mainImg" src="09a38d88-d2b1-46e3-8a2a-086cd47f9de5.png" alt="Kenza Cola">
+    </div>
+</section>
+
+<!-- CANS -->
+<div class="cans">
+    <img src="download (1).png" onclick="changeImg('download (7).png'), name('download (7).png')"  alt="Orange">
+    <img src="download (4).png" onclick="changeImg('download (6).png')" alt="Lemon">
+    <img src="download (2).png" onclick="changeImg('09a38d88-d2b1-46e3-8a2a-086cd47f9de5.png')" alt="Blue">
+</div>
+
+<!-- JS -->
+<script>
+const img = document.getElementById("mainImg");
+const body = document.body;
+const h = document.getElementById('jm');
+
+function changeImg(p){
+    img.src = p;
+
+    if(p.includes("download (7).png")){
+        body.style.background="#93BD57";
+        h.style.color="#93BD57";
+    }
+    else if(p.includes("download (6).png")){
+        body.style.background="#F1C40F";
+        h.style.color="#F1C40F"
+
+    }
+    else{
+        body.style.background="#0F2854";
+        h.style.color='#0F2854'
+    }
+}
+
+
+</script>
+
+</body>
+</html>
